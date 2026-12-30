@@ -363,19 +363,20 @@ def test_addEntity_to_a_second_environment_leaves_it_in_the_first():
     assert entity.getEnvironmentID() == otherEnvironment.getID()
     assert entity.getGridID() == otherEnvironment.getGrid().getID()
 
-def test_removeEntity_from_the_earlier_environment_clears_containment_ids():
+def test_removeEntity_from_the_earlier_environment_preserves_the_later_location_id():
     environment = Environment("test", NORMAL_SIZE)
     otherEnvironment = Environment("other test", NORMAL_SIZE)
     entity = Entity("test")
     environment.addEntity(entity)
     otherEnvironment.addEntity(entity)
 
+    laterLocationID = entity.getLocationID()
     environment.removeEntity(entity)
     assert environment.isEntityPresent(entity) == False
     assert otherEnvironment.isEntityPresent(entity) == True
     assert entity.getEnvironmentID() == -1
     assert entity.getGridID() == -1
-    assert entity.getLocationID() == -1
+    assert entity.getLocationID() == laterLocationID
 
 def test_removing_through_the_grid_preserves_environment_id():
     environment = Environment("test", NORMAL_SIZE)
