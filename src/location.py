@@ -39,11 +39,12 @@ class Location(object):
         else:
             print("Warning: An entity was already present when attempting to add it to a location.")
     
-    # Removes an entity from this location and clears the entity's location ID, unless the entity is not present.
+    # Only clear the location ID if it still points to this location.
     def removeEntity(self, entity: Entity):
         if self.isEntityPresent(entity):
             del self.entities[entity.getID()]
-            entity.setLocationID(-1)
+            if entity.getLocationID() == self.getID():
+                entity.setLocationID(-1)
         else:
             print("Warning: An entity was not present when attempting to remove it from a location.")
     

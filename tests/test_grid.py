@@ -1158,7 +1158,7 @@ def test_addEntity_to_a_second_grid_leaves_it_in_the_first():
     assert entity.getGridID() == otherGrid.getID()
     assert entity.getLocationID() == otherLocation.getID()
 
-def test_grid_removeEntity_from_the_earlier_grid_clears_containment_ids():
+def test_grid_removeEntity_from_the_earlier_grid_preserves_the_later_location_id():
     # prepare
     grid = Grid(NORMAL_SIZE, NORMAL_SIZE)
     otherGrid = Grid(NORMAL_SIZE, NORMAL_SIZE)
@@ -1167,13 +1167,14 @@ def test_grid_removeEntity_from_the_earlier_grid_clears_containment_ids():
     otherGrid.addEntityToLocation(entity, otherGrid.getRandomLocation())
 
     # execute
+    laterLocationID = entity.getLocationID()
     grid.removeEntity(entity)
 
     # verify
     assert grid.isEntityPresent(entity) == False
     assert otherGrid.isEntityPresent(entity) == True
     assert entity.getGridID() == -1
-    assert entity.getLocationID() == -1
+    assert entity.getLocationID() == laterLocationID
 
 def test_grid_removeEntity_from_the_later_grid_clears_containment_ids():
     # prepare

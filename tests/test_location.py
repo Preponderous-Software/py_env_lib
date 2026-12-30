@@ -266,7 +266,7 @@ def test_addEntity_to_a_second_location_leaves_it_in_the_first():
     assert second.isEntityPresent(entity) == True
     assert entity.getLocationID() == second.getID()
 
-def test_removeEntity_from_the_earlier_location_clears_location_id():
+def test_removeEntity_from_the_earlier_location_preserves_location_id():
     first = Location(0, 0)
     second = Location(1, 1)
     entity = Entity("test")
@@ -276,7 +276,7 @@ def test_removeEntity_from_the_earlier_location_clears_location_id():
     first.removeEntity(entity)
     assert first.isEntityPresent(entity) == False
     assert second.isEntityPresent(entity) == True
-    assert entity.getLocationID() == -1
+    assert entity.getLocationID() == second.getID()
 
 def test_removeEntity_from_the_later_location_clears_location_id():
     first = Location(0, 0)
